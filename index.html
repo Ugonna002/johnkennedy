@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Johnkennedy — all my links in one place. Reach me on X, WhatsApp, Telegram, LinkedIn and GitHub." />
+<link rel="icon" href="data:," />
+<title>Johnkennedy — Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#e9edf1; --panel:#ffffff; --ink:#10131a; --muted:#5b6472;
+    --line:#d3dae2; --accent:#9ed42e; --accent-ink:#16210a;
+    --tile:#10131a; --tile-ink:#f2f5f8;
+    --shadow:0 18px 44px rgba(16,19,26,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0f14; --panel:#151a22; --ink:#f2f5f8; --muted:#9aa6b5;
+      --line:#262f3d; --accent:#b8e62e; --accent-ink:#16210a;
+      --tile:#f2f5f8; --tile-ink:#10131a;
+      --shadow:0 18px 44px rgba(0,0,0,.42);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{ color:inherit; text-decoration:none; }
+  button{ font:inherit; cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+  .wrap{
+    max-width:1080px; margin:0 auto;
+    padding:clamp(22px,4vw,48px) clamp(18px,4vw,40px) 40px;
+    display:grid; gap:clamp(28px,5vw,64px);
+  }
+  @media (min-width:860px){
+    .wrap{ grid-template-columns:1.05fr .95fr; align-items:start; min-height:100svh; }
+    .identity{ position:sticky; top:48px; }
+  }
+
+  /* identity */
+  .toprow{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  }
+  .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); margin-right:8px; vertical-align:1px; }
+  .monogram{
+    margin-top:clamp(30px,6vw,56px);
+    width:104px; height:104px; border-radius:28px;
+    background:var(--tile); color:var(--tile-ink);
+    display:grid; place-items:center;
+    font-size:2.5rem; font-weight:800; letter-spacing:-.04em;
+    box-shadow:inset 0 0 0 3px var(--accent), var(--shadow);
+    transform:rotate(-3deg);
+  }
+  h1{
+    margin:26px 0 0; font-weight:800; letter-spacing:-.035em;
+    font-size:clamp(3.1rem,11vw,6.2rem); line-height:.92; text-transform:uppercase;
+  }
+  h1 .outline{
+    display:block; color:transparent;
+    -webkit-text-stroke:2px var(--ink);
+  }
+  .lede{
+    margin:22px 0 0; max-width:34ch;
+    font-size:clamp(1.08rem,2.4vw,1.3rem); line-height:1.45; color:var(--muted);
+  }
+  .lede strong{ color:var(--ink); font-weight:600; }
+
+  .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .btn{
+    min-height:52px; padding:14px 22px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:10px;
+    font-weight:700; font-size:1rem; border:2px solid var(--ink);
+    transition:transform .16s ease, background .16s ease, color .16s ease;
+  }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(0); }
+  .btn svg{ width:20px; height:20px; flex:none; }
+
+  /* links */
+  .links-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    margin:6px 2px 16px;
+  }
+  .links-head h2{ margin:0; font-size:1.35rem; font-weight:800; letter-spacing:-.02em; }
+  .links-head span{
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  }
+  .stack{ display:grid; gap:12px; }
+  .card{
+    display:flex; align-items:center; gap:16px;
+    min-height:84px; padding:16px 18px;
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow);
+    transition:transform .16s ease, border-color .16s ease;
+  }
+  .card:hover{ transform:translateY(-2px); border-color:var(--ink); }
+  .card:active{ transform:translateY(0); }
+  .glyph{
+    flex:none; width:52px; height:52px; border-radius:15px;
+    display:grid; place-items:center;
+    background:var(--tile); color:var(--tile-ink);
+    font-weight:800; font-size:1.25rem; letter-spacing:-.02em;
+  }
+  .glyph svg{ width:26px; height:26px; }
+  .glyph.wa{ background:#1faa55; color:#fff; }
+  .glyph.tg{ background:#229ed9; color:#fff; }
+  .glyph.li{ background:#0a66c2; color:#fff; font-size:1.15rem; }
+  .meta{ min-width:0; flex:1; }
+  .meta .name{ display:block; font-size:1.18rem; font-weight:700; letter-spacing:-.01em; }
+  .meta .handle{
+    display:block; margin-top:2px;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:.86rem; color:var(--muted);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .arrow{
+    flex:none; width:40px; height:40px; border-radius:50%;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-size:1.05rem; transition:background .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .card:hover .arrow{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+  .utility{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;
+  }
+  .chip{
+    min-height:48px; padding:12px 18px; border-radius:999px;
+    border:1.5px solid var(--line); background:transparent; color:var(--ink);
+    font-weight:600; font-size:.95rem;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .16s ease, background .16s ease;
+  }
+  .chip:hover{ border-color:var(--ink); }
+  .chip svg{ width:17px; height:17px; }
+  .toast{
+    min-height:1.4em; margin:12px 2px 0;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:.85rem; color:var(--muted);
+  }
+
+  footer{
+    max-width:1080px; margin:0 auto;
+    padding:0 clamp(18px,4vw,40px) 34px;
+    display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+    .monogram{ transform:none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="identity" aria-label="About Johnkennedy">
+    <div class="toprow">
+      <span><span class="dot" aria-hidden="true"></span>One link, every platform</span>
+      <span>Nigeria</span>
+    </div>
+
+    <div class="monogram" aria-hidden="true">JK</div>
+
+    <h1>John<span class="outline">kennedy</span></h1>
+
+    <p class="lede">All my links in one place. <strong>Tap any card</strong> and you&rsquo;ll reach me directly — no searching, no guessing handles.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wa.me/2349155751704" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.5-1.3 2-2.8 1.8C10 16.2 7.8 14 7.2 9.3 7 7.8 7.5 6.8 9 6.5l1 2.5-1.5 1.5z" fill="currentColor" stroke="none"/></svg>
+        Chat on WhatsApp
+      </a>
+      <button class="btn btn-ghost" type="button" id="saveContact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Save my contact
+      </button>
+    </div>
+  </section>
+
+  <section aria-label="Johnkennedy's links">
+    <div class="links-head">
+      <h2>Find me on</h2>
+      <span>5 ways in</span>
+    </div>
+
+    <div class="stack">
+      <a class="card" href="https://x.com/johnkennedy027" target="_blank" rel="noopener" aria-label="Johnkennedy on X, @johnkennedy027">
+        <span class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.3L5.6 21h-3l7.1-8.1L2 3h6.3l4.3 5.7L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>
+        </span>
+        <span class="meta">
+          <span class="name">X</span>
+          <span class="handle">@johnkennedy027</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a class="card" href="https://wa.me/2349155751704" target="_blank" rel="noopener" aria-label="Chat with Johnkennedy on WhatsApp, +234 915 575 1704">
+        <span class="glyph wa" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.5-1.3 2-2.8 1.8C10 16.2 7.8 14 7.2 9.3 7 7.8 7.5 6.8 9 6.5l1 2.5-1.5 1.5z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="meta">
+          <span class="name">WhatsApp</span>
+          <span class="handle">+234 915 575 1704</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a class="card" href="https://t.me/ugonnaya002" target="_blank" rel="noopener" aria-label="Johnkennedy on Telegram, @ugonnaya002">
+        <span class="glyph tg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.9 12.9 2.2 11.4c-1-.3-1-1 .2-1.5l18.3-7c.9-.3 1.6.2 1.2 1.5z"/></svg>
+        </span>
+        <span class="meta">
+          <span class="name">Telegram</span>
+          <span class="handle">@ugonnaya002</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a class="card" href="https://www.linkedin.com/in/emeagi-ugonna-6710a52b7?trk=contact-info" target="_blank" rel="noopener" aria-label="Johnkennedy on LinkedIn">
+        <span class="glyph li" aria-hidden="true">in</span>
+        <span class="meta">
+          <span class="name">LinkedIn</span>
+          <span class="handle">emeagi-ugonna</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a class="card" href="https://github.com/ugonna002" target="_blank" rel="noopener" aria-label="Johnkennedy on GitHub, @ugonna002">
+        <span class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg>
+        </span>
+        <span class="meta">
+          <span class="name">GitHub</span>
+          <span class="handle">@ugonna002</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+
+    <div class="utility">
+      <button class="chip" type="button" id="copyNumber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy WhatsApp number
+      </button>
+      <a class="chip" href="tel:+2349155751704">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Call +234 915 575 1704
+      </a>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; <span id="year">2026</span> Johnkennedy</span>
+  <span>X &middot; WhatsApp &middot; Telegram &middot; LinkedIn &middot; GitHub</span>
+</footer>
+
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function say(msg) {
+      toast.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.textContent = ''; }, 4000);
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('copyNumber').addEventListener('click', function () {
+      var number = '+2349155751704';
+      function done() { say('Copied: +234 915 575 1704'); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = number;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { say('Number: +234 915 575 1704'); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(number).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    document.getElementById('saveContact').addEventListener('click', function () {
+      var vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Johnkennedy',
+        'N:Johnkennedy;;;;',
+        'TEL;TYPE=CELL:+2349155751704',
+        'URL:https://x.com/johnkennedy027',
+        'URL:https://t.me/ugonnaya002',
+        'URL:https://www.linkedin.com/in/emeagi-ugonna-6710a52b7?trk=contact-info',
+        'URL:https://github.com/ugonna002',
+        'END:VCARD'
+      ].join('\r\n');
+      var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Johnkennedy.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      say('Contact card downloaded — open it to save Johnkennedy.');
+    });
+  })();
+</script>
+</body>
+</html>
